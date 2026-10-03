@@ -1031,6 +1031,7 @@ chksum_set_value tcl9.0.1-src.tar.gz       a72b1607d7a399c75148c80fcdead88ed3371
 chksum_set_value tcl9.0.2-src.tar.gz       e074c6a8d9ba2cddf914ba97b6677a552d7a52a3ca102924389a05ccb249b520
 chksum_set_value tcl9.0.3-src.tar.gz       2537ba0c86112c8c953f7c09d33f134dd45c0fb3a71f2d7f7691fd301d2c33a6
 chksum_set_value tcl9.1b0-src.tar.gz       7a5cba88694512b12bd052e5ddc1c80a1eeed5247d57a7735306137fc7533d1d
+chksum_set_value tcl9.1.0-src.tar.gz       536c45543f64d6eb11832d97ba3494aacff046fbc5040273bd55258d0e448ff1
 
 chksum_set_value tcl-core-8-5-19.tar.gz    45bf6624144d063e12dcc840a27d9edfedf9a4d33c8362f95f718a2ea7e799a1
 chksum_set_value tcl-core-8-6-14.tar.gz    4a8834f8b7ec68087e21a05779758956d559c88491cc43020d445ff3edaabaab
