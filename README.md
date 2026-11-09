@@ -26,9 +26,9 @@ This command outputs a list of settings, similar to the example below:
 
      SETTINGS   build_dir              (Build directory)                 /usr/local/src
                 ns_install_dir         (Installation directory)          /usr/local/ns
-                version_ns             (Version of NaviServer)           5.0.4
+                version_ns             (Version of NaviServer)           5.1.1
                 git_branch_ns          (Branch for git checkout of ns)   main
-                version_modules        (Version of NaviServer Modules)   5.0.4
+                version_modules        (Version of NaviServer Modules)   5.1.1
                 version_tcllib         (Version of Tcllib)               1.20
                 version_thread         (Version Tcl thread library)
                 version_xotcl          (Version of NSF/NX/XOTcl)         2.4.0
@@ -65,13 +65,13 @@ as environment variables when invoking the script.
 For example, to compile NaviServer with site-specific settings, run:
 
 ```bash
-sudo with_debug_flags=1 version_tcl=8.6.13 ns_modules="nsdbpg nssmtpd" \
+sudo with_debug_flags=1 version_tcl=8.6.17 ns_modules="nsdbpg nssmtpd" \
      bash install-ns.sh
 ```
 
 This command changes the defaults by:
 - Enabling debugging (compilation flag `-g`).
-- Using a specific version of Tcl (`8.6.13`).
+- Using a specific version of Tcl (`8.6.17`).
 - Including additional NaviServer modules (e.g., `nsdbpg` and `nssmtpd`).
 
 You can specify any released version of Tcl 8.6.* or 9.* (as denoted
