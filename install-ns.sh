@@ -585,7 +585,7 @@ SETTINGS   build_dir              (Build directory)                 ${build_dir}
            ns_group               (NaviServer group)                ${ns_group}
                                   (Make command)                    ${make}
                                   (Type command)                    ${type}
-           ns_modules             (NaviServer Modules)              ${ns_modules}
+           ns_modules             (Modules, e.g. nsdblmdb)          ${ns_modules}
            with_spfquery          (nssmtpd SPF runtime utility)     ${with_spfquery}
            with_spf2              (nssmtpd libspf2 support)         ${with_spf2}
            with_mongo             (Add MongoDB client and server)   ${with_mongo}
@@ -996,6 +996,48 @@ elif [ "$openbsd" = "1" ] ; then
     fi
 fi
 
+# nsdblmdb is built from the nsdbbdb source with the LMDB backend.
+with_lmdb=0
+for module in ${ns_modules}; do
+    if [ "$module" = "nsdblmdb" ]; then
+        with_lmdb=1
+        break
+    fi
+done
+
+lmdb_include=
+lmdb_lib=
+if [ "$with_lmdb" = "1" ]; then
+    # Keep runtime packages installed when container builds remove headers.
+    if [ "$debian" = "1" ]; then
+        apt-get install -y liblmdb-dev liblmdb0 || exit 1
+    elif [ "$redhat" = "1" ]; then
+        ${pkgmanager} install -y lmdb-devel || exit 1
+    elif [ "$opensuse" = "1" ]; then
+        zypper --non-interactive install lmdb-devel || exit 1
+    elif [ "$archlinux" = "1" ]; then
+        pacman -Sy --noconfirm git lmdb || exit 1
+    elif [ "$alpine" = "1" ]; then
+        apk add git lmdb lmdb-dev || exit 1
+        dev_packages="${dev_packages} lmdb-dev"
+    elif [ "$wolfi" = "1" ]; then
+        apk add git lmdb-dev || exit 1
+    elif [ "$macosx" = "1" ]; then
+        port install lmdb || exit 1
+        lmdb_include=/opt/local/include
+        lmdb_lib=/opt/local/lib
+    elif [ "$freebsd" = "1" ]; then
+        pkg install -y lmdb || exit 1
+        lmdb_include=/usr/local/include
+        lmdb_lib=/usr/local/lib
+    elif [ "$openbsd" = "1" ]; then
+        pkg_add lmdb || exit 1
+        lmdb_include=/usr/local/include
+        lmdb_lib=/usr/local/lib
+    else
+        echo "Using system LMDB headers and library for nsdblmdb."
+    fi
+fi
 
 echo "------------------------ Downloading sources ----------------------------"
 
@@ -1346,6 +1388,7 @@ else
     cd ${modules_src_dir}
     for module in ${ns_modules}
     do
+        [ "$module" = "nsdblmdb" ] && continue
         if [ ! -d $module ] ; then
             git clone https://github.com/naviserver-project/$module
         else
@@ -1357,6 +1400,17 @@ else
 fi
 
 cd ${build_dir}
+
+# Use a separate checkout for the LMDB build to keep its objects separate
+# from the Berkeley DB build, including when using a release module bundle.
+if [ "$with_lmdb" = "1" ]; then
+    lmdb_src="${modules_src_dir}/nsdblmdb"
+    if [ -d "$lmdb_src" ]; then
+        git -C "$lmdb_src" pull --ff-only || exit 1
+    else
+        git clone https://github.com/naviserver-project/nsdbbdb "$lmdb_src" || exit 1
+    fi
+fi
 
 if [ ! "${version_xotcl}" = "HEAD" ] ; then
     download_file ${nsf_tar} ${nsf_url}
@@ -1822,9 +1876,13 @@ link_spfquery
 for module in ${ns_modules}
 do
     echo "------------------------ Installing modules/${module} ----------------------"
-    cd ${modules_src_dir}/${module}
+    cd "${modules_src_dir}/${module}" || exit 1
 
-    if [ "${module}" = "nssmtpd" ]; then
+    if [ "${module}" = "nsdblmdb" ]; then
+        ${make} NAVISERVER="${ns_install_dir}" LMDB=1 \
+            DBINCLUDE="${LMDB_INCLUDE:-$lmdb_include}" DBLIB="${LMDB_LIB:-$lmdb_lib}" \
+            "${extra_debug_flags}" all install || exit 1
+    elif [ "${module}" = "nssmtpd" ]; then
         if [ "$with_spf2" = "1" ] && ! grep -q 'WITH_SPF2' Makefile; then
             echo "This nssmtpd source does not support WITH_SPF2; select a newer module version." >&2
             exit 1
