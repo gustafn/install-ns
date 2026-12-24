@@ -45,7 +45,7 @@ version_modules=${version_modules:-${version_ns}}
 #version_modules=HEAD
 
 #version_tcl=8.5.19
-version_tcl=${version_tcl:-8.6.18}
+version_tcl=${version_tcl:-8.6.19}
 version_tcllib=${version_tcllib:-1.20}
 version_thread=${version_thread:-}
 #version_thread=2.8.2
@@ -1072,6 +1072,7 @@ chksum_set_value tcl9.0.0-src.tar.gz       3bfda6dbaee8e9b1eeacc1511b4e18a07a91d
 chksum_set_value tcl9.0.1-src.tar.gz       a72b1607d7a399c75148c80fcdead88ed3371a29884181f200f2200cdee33bbc
 chksum_set_value tcl9.0.2-src.tar.gz       e074c6a8d9ba2cddf914ba97b6677a552d7a52a3ca102924389a05ccb249b520
 chksum_set_value tcl9.0.3-src.tar.gz       2537ba0c86112c8c953f7c09d33f134dd45c0fb3a71f2d7f7691fd301d2c33a6
+chksum_set_value tcl9.0.5-src.tar.gz       30976086a2aa577dca715736085d089ba32b4171f4fdac1798e115cf1b4e678d
 chksum_set_value tcl9.1b0-src.tar.gz       7a5cba88694512b12bd052e5ddc1c80a1eeed5247d57a7735306137fc7533d1d
 chksum_set_value tcl9.1.0-src.tar.gz       536c45543f64d6eb11832d97ba3494aacff046fbc5040273bd55258d0e448ff1
 
@@ -1082,6 +1083,7 @@ chksum_set_value tcl-core-8-6-15.tar.gz    40a6432db8bd9e5725582d758352c15f7dcac
 chksum_set_value tcl-core-8-6-16.tar.gz    a142d2c6f6ca979c5747e9fd6c8220d7b0a783412b46e9bda0ee7baafedba258
 chksum_set_value tcl-core-8-6-17.tar.gz    7acf617a70eb558b76f01514e24a7472a1659ead39aa9444eeb2cd6f054c0d86
 chksum_set_value tcl-core-8-6-18.tar.gz    eb8319ad93ffda0fd4c8ac0413ceec002fcaaa6e5004b69359aecf964ae93695
+chksum_set_value tcl-core-8-6-19.tar.gz    dc8fc8a305244bc07002a6d8e723be1b63b69ab35447bade7e85f6c6b9ff75ea
 chksum_set_value tcl-core-8-7-a5.tar.gz    7dd250dc6a76af47f3fc96b218906cfd166edf63c5d142186d632b500a6030eb
 
 chksum_set_value tcllib-1.20.tar.gz        e3b097475bcb93c4439df4a088daa59592e1937beee2a2c8495f4f0303125d71
